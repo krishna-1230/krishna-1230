@@ -4,7 +4,8 @@ on:
   issues:
     types: [opened]
 
-# one move at a time so two players can't clobber the same board
+# One run at a time so two players can't clobber the same board. GitHub keeps only one run
+# waiting and cancels the others, so each run plays every open move, not just its own.
 concurrency:
   group: tictactoe
   cancel-in-progress: false
@@ -17,32 +18,34 @@ jobs:
   move:
     if: startsWith(github.event.issue.title, 'ttt|')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
 
-      - name: Play move
-        env:
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          PLAYER: ${{ github.event.issue.user.login }}
-        run: python3 scripts/tictactoe.py > "$RUNNER_TEMP/comment.md"
-
-      - name: Commit board
-        env:
-          PLAYER: ${{ github.event.issue.user.login }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md game/state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "ttt: move by @${PLAYER}"
-            git push
-          fi
-
-      - name: Reply and close issue
+      - name: Play every open move, oldest first
         env:
           GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.issue.number }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
-          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          gh issue list --state open --limit 100 --json number,title,author \
+            --jq 'map(select(.title | startswith("ttt|"))) | sort_by(.number)[] | [.number, .author.login] | @tsv' > "$RUNNER_TEMP/moves.tsv"
+
+          while IFS=$'\t' read -r number player <&3; do
+            # titles are untrusted: they only ever travel through the environment
+            ISSUE_TITLE="$(gh issue view "$number" --json title --jq .title)" PLAYER="$player" \
+              python3 scripts/tictactoe.py > "$RUNNER_TEMP/comment.md"
+
+            git add README.md game/state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "ttt: move by @${player}"
+              git push || { git pull --rebase && git push; }
+            fi
+
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/comment.md"
+            gh issue close "$number"
+          done 3< "$RUNNER_TEMP/moves.tsv"

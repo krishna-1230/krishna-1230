@@ -1,305 +1,226 @@
-<!-- ─────────────────────────────────────────────────────────────────────── -->
-<!--                    KRISHNA GOPAL V.S  ::  README.md                     -->
-<!-- ─────────────────────────────────────────────────────────────────────── -->
+<!-- artwork: scripts/build_assets.py · activity panel: scripts/stats.py · board: scripts/tictactoe.py -->
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24c6dc&height=220&section=header&text=Krishna%20Gopal%20V.S&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Full-Stack%20AI%20Engineer%20%E2%80%A2%20Agentic%20Systems%20%E2%80%A2%20LLM%20Apps&descAlignY=58&descSize=18" width="100%"/>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-narrow.svg"/>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/hero-light-narrow.svg"/>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"/>
+    <img src="assets/hero-light.svg" width="100%" alt="Krishna Gopal V.S, Full-Stack AI Engineer"/>
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/krishna-1230">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=24C6DC&center=true&vCenter=true&width=720&lines=%3E+booting+agent+runtime...+%5BOK%5D;%3E+loading+LangGraph+orchestrator...+%5BOK%5D;%3E+mounting+RAG+memory+%2B+MCP+tools...+%5BOK%5D;%3E+Full-Stack+AI+Engineer+ready.;%3E+let's+build+something+intelligent." alt="Typing SVG"/>
-  </a>
+  <a href="https://krishspyk123.vercel.app"><img src="https://img.shields.io/badge/Portfolio-302b63?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/krishna-gopal-v-s-/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NSAyMC40NWgtMy41NnYtNS41N2MwLTEuMzMtLjAyLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjEzIDEuNDUtMi4xMyAyLjk0djUuNjdIOS4zNVY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnY2LjI4ek01LjM0IDcuNDNhMi4wNiAyLjA2IDAgMSAxIDAtNC4xMiAyLjA2IDIuMDYgMCAwIDEgMCA0LjEyek03LjEyIDIwLjQ1SDMuNTZWOWgzLjU2djExLjQ1ek0yMi4yMiAwSDEuNzdDLjc5IDAgMCAuNzcgMCAxLjcydjIwLjU2QzAgMjMuMjMuNzkgMjQgMS43NyAyNGgyMC40NWMuOTggMCAxLjc4LS43NyAxLjc4LTEuNzJWMS43MkMyNCAuNzcgMjMuMiAwIDIyLjIyIDB6Ii8+PC9zdmc+" alt="LinkedIn"/></a>
+  <a href="mailto:krishspyk1230@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
+  <a href="https://leetcode.com/u/krish_spyk/"><img src="https://img.shields.io/badge/LeetCode-B36B00?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=krishna-1230&label=profile%20views&color=24c6dc&style=flat-square" alt="profile views"/>
-  <img src="https://img.shields.io/badge/based%20in-Coimbatore%2C%20IN-302b63?style=flat-square" alt="location"/>
-  <img src="https://img.shields.io/badge/focus-Agentic%20AI-24c6dc?style=flat-square" alt="focus"/>
-</p>
-
-<p align="center"><i>agents that think · pipelines that route · apps that ship</i></p>
+I build **agentic systems** and the full stack around them: multi-agent orchestration in **LangGraph**, retrieval that gives a model something real to cite, live tools over **MCP**, and the **Python**, **Go** and **React** that put it all in front of people. Lately I've also been on the other side of the table, writing benchmarks that measure how well coding agents really work.
 
 ## `$ neofetch`
 
-```text
-         .--.             krishna@coimbatore
-        |o_o |            ------------------
-        |:_/ |            Name ........ Krishna Gopal V.S
-       //   \ \           Role ........ Full-Stack AI Engineer
-      (|     | )          Recent ...... AI Developer @ Novintix
-     /'\_   _/`\          Education ... B.Tech IT, SNS College of Technology (8.5 CGPA)
-     \___)=(___/          Focus ....... Multi-agent systems, RAG, MCP, LLM apps
-                          Languages ... Python, JavaScript, SQL
-   [ AGENT MODE ]         Frameworks .. LangGraph, LangChain, React, Next.js
-                          Cloud ....... AWS (EC2, S3, Lambda), Docker, Redis
-                          Local AI .... Ollama, ComfyUI, open-source models
-                          Certs ....... Azure AI-900, OCI AI Foundations, OCI GenAI Pro
-                          Uptime ...... 3 internships, 6+ AI projects, 0 fear of prod
-```
-
-> [!NOTE]
-> I build **production-grade agentic systems** — multi-agent orchestration with **LangGraph**, context-aware apps with **RAG**, real-time tool use through **MCP**, and the full-stack glue (**Python · React · AWS**) that gets them in front of real users.
-
-<br/>
-
-## `$ cat ./how-i-build-agents.txt`
-
-```text
-                             ┌─────────────────────────┐
-        user prompt  ──────▶ │   ROUTER  ·  LangGraph  │ ◀── retries / fallbacks
-                             └────────────┬────────────┘
-            ┌──────────────┬──────────────┼──────────────┬──────────────┐
-            ▼              ▼              ▼              ▼              ▼
-       ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
-       │   TEXT   │   │  IMAGE   │   │  AUDIO   │   │  VIDEO   │   │   DOCS   │
-       │  agent   │   │  agent   │   │  agent   │   │  agent   │   │  agent   │
-       └────┬─────┘   └────┬─────┘   └────┬─────┘   └────┬─────┘   └────┬─────┘
-            └──────────────┴──────────────┼──────────────┴──────────────┘
-                                          ▼
-         ┌──────────────────┐     ┌───────────────┐     ┌──────────────────┐
-         │   RAG  MEMORY    │ ◀─▶ │  GRAPH STATE  │ ◀─▶ │    MCP  TOOLS    │
-         │   (ChromaDB)     │     │  checkpoints  │     │  real-time data  │
-         └──────────────────┘     └───────┬───────┘     └──────────────────┘
-                                          ▼
-                             ┌─────────────────────────┐
-                             │  HUMAN-IN-THE-LOOP gate │ ──▶ audit log
-                             └────────────┬────────────┘
-                                          ▼
-                                  [ ship response ]
-```
-
-<br/>
-
-## `$ git log --career --graph`
-
-```text
-*  2026.01 - 2026.06   (HEAD -> main)  AI Developer @ Novintix
-|    + event-driven multi-agent orchestration with LangGraph
-|    + conditional routing, retries and failure handling
-|    + MCP-based toolchains for real-time data + contextual reasoning
-|    + human-in-the-loop validation for auditable AI decisions in prod
-|
-*  2025.06             Data Science Intern @ Nxtlogic Software Solutions
-|    + fake / biased e-commerce review detection
-|    + NLP + user-behaviour modelling + graph-based heuristics
-|    + custom feature engineering, visual analytics, interpretable flags
-|
-*  2024.07             AI Intern @ Ether Infotech
-|    + curated a Linux tech-support dataset from scratch
-|    + fine-tuned a Llama model to troubleshoot common Linux issues
-|
-*  2022                git init  ->  B.Tech Information Technology @ SNS College of Technology
-```
-
-<br/>
-
-## `$ ls ~/projects --featured`
-
 <table>
-<tr>
-<td width="50%" valign="top">
-
-### 🧠 MultiModal AI Orchestrator
-<sub>`Oct 2025 – Jan 2026`</sub>
-
-Multimodal generation platform with **text, image, audio and video** pipelines driven by agent-based orchestration. Prompts are dynamically routed to specialised workflows, with **RAG long-term memory** and document querying.
-
-`Next.js` `Python` `LangGraph` `n8n` `MCP` `ChromaDB` `OSS Models`
-
-</td>
-<td width="50%" valign="top">
-
-### ✉️ [Contextual Email Assistant](https://github.com/krishna-1230/email_ai)
-<sub>`Apr 2025 – Jul 2025`</sub>
-
-Reads the whole thread, gets the vibe, and drafts a **tone-aware reply**. Built with Gemini + LangChain — cut average response time by **60%** without losing professionalism.
-
-`Python` `Streamlit` `Gemini API` `LangChain` `SMTP`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🎓 [Multi-Modal Personal Tutor](https://github.com/krishna-1230/ai_personal_tutor)
-<sub>`Mar 2025 – Apr 2025`</sub>
-
-Snap a picture or type a question, get the answer **spoken back**. Gemini + Whisper + TTS, handling **20+ multimodal question types** in user testing.
-
-`Python` `Gemini` `Whisper` `TTS`
-
-</td>
-<td width="50%" valign="top">
-
-### 🛒 [E-commerce Platform](https://github.com/krishna-1230/e-comm-shopping)
-<sub>`Sep 2024 – Feb 2025`</sub>
-
-Modular store with **catalog, cart and admin** features. Clean frontend/backend separation, shipped as an MVP ready for scalable deployment.
-
-`Next.js` `React` `Node.js` `MySQL` `REST APIs`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🕵️ [Fake Review Detector](https://github.com/krishna-1230/fake_review_ecomm)
-
-Flags suspicious e-commerce reviews by combining **NLP**, **user-behaviour modelling** and **graph heuristics**, with interpretable outputs.
-
-`Python` `NLP` `Graph Analytics`
-
-</td>
-<td width="50%" valign="top">
-
-### 🐧 [Llama Linux Support](https://github.com/krishna-1230/llama_tune)
-
-Custom dataset + **fine-tuned Llama** that acts as a first-line Linux tech-support assistant.
-
-`Python` `Llama` `Fine-tuning` `Jupyter`
-
-</td>
-</tr>
+  <tr><td><b>role</b></td><td>Full-Stack AI Engineer</td></tr>
+  <tr><td><b>host</b></td><td>Coimbatore, India</td></tr>
+  <tr><td><b>latest</b></td><td>AI Evaluation Engineer, freelance</td></tr>
+  <tr><td><b>before that</b></td><td>AI Developer at Novintix</td></tr>
+  <tr><td><b>education</b></td><td>B.Tech Information Technology, SNS College of Technology, 2022 – 2026 (8.5 CGPA)</td></tr>
+  <tr><td><b>certs</b></td><td>Azure AI Fundamentals (AI-900) · OCI 2025 AI Foundations Associate · OCI 2025 Generative AI Professional</td></tr>
+  <tr><td><b>ask me about</b></td><td>LangGraph, RAG pipelines, MCP, agent evals, local LLMs</td></tr>
+  <tr><td><b>fuel</b></td><td>chai, coffee, and a well-placed <code>print()</code></td></tr>
 </table>
 
-```text
- side-quests/
- ├── fraud_detection_sys/   ->  github.com/krishna-1230/fraud_detection_sys
- ├── resume_parser/         ->  github.com/krishna-1230/resume_parser
- ├── causal_impact/         ->  github.com/krishna-1230/causal_impact
- └── ai_chatbot/            ->  github.com/krishna-1230/ai_chatbot
-```
-
-<br/>
-
-## `$ pip list --user`
+## `$ ./how-i-build-agents`
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,js,html,css,react,nextjs,nodejs,postgres,mongodb,mysql,redis&theme=dark" alt="core stack"/>
-  <br/>
-  <img src="https://skillicons.dev/icons?i=aws,docker,linux,git,github,vscode,postman,pytorch&theme=dark" alt="cloud and tools"/>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/agents-dark-narrow.svg"/>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/agents-light-narrow.svg"/>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/agents-dark.svg"/>
+    <img src="assets/agents-light.svg" width="100%" alt="Animated diagram. A prompt enters a LangGraph router, which picks a text, image, audio, video or docs agent. The result lands in checkpointed graph state backed by RAG memory and MCP tools, passes a human approval gate, and ships. Failed runs go back to the router for a retry."/>
+  </picture>
 </p>
+
+<p align="center"><sub>Watch the video agent: it fails, goes back to the router, and gets retried. Nothing ships without passing the human gate.</sub></p>
+
+## `$ git log --career`
+
+**AI Evaluation Engineer** · Freelance, remote · `Jul – Aug 2026`
+- Built command-line benchmarks for how AI coding agents explore a codebase and work through multi-step problems
+- Shipped each task as a reproducible Docker image with its own instructions and automated verifier
+- Scored runs with pytest from what the agent left on disk, never from what it printed
+
+**AI Developer** · Novintix · `Jan – Jun 2026`
+- Built event-driven multi-agent workflows in LangGraph with conditional routing, retries and failure handling
+- Wired up MCP toolchains so agents pull real-time context
+- Added human-in-the-loop validation to keep production decisions auditable
+
+**Data Science Intern** · Nxtlogic Software Solutions · `Jun 2025`
+- Built a detector for suspicious e-commerce reviews from NLP signals, reviewer behaviour and graph heuristics
+- Kept it interpretable, so every flag arrives with its reason
+
+**AI Intern** · Ether Infotech · `Jul 2024`
+- Curated a Linux tech-support dataset from scratch and fine-tuned a Llama model on it
+
+## `$ ls ~/projects`
 
 <p align="center">
-  <b>AI / LLM toolkit</b><br/><br/>
-  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langgraph&logoColor=white" alt="LangGraph"/>
-  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain"/>
-  <img src="https://img.shields.io/badge/MCP-111111?style=for-the-badge&logo=modelcontextprotocol&logoColor=white" alt="MCP"/>
-  <img src="https://img.shields.io/badge/RAG-302b63?style=for-the-badge&logoColor=white" alt="RAG"/>
-  <img src="https://img.shields.io/badge/PageIndex-302b63?style=for-the-badge&logoColor=white" alt="PageIndex"/>
-  <img src="https://img.shields.io/badge/ChromaDB-FF6446?style=for-the-badge&logoColor=white" alt="ChromaDB"/>
-  <br/>
-  <img src="https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"/>
-  <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"/>
-  <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini"/>
-  <img src="https://img.shields.io/badge/Claude%20Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code"/>
-  <img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n"/>
-  <img src="https://img.shields.io/badge/ComfyUI-24c6dc?style=for-the-badge&logoColor=black" alt="ComfyUI"/>
-  <img src="https://img.shields.io/badge/OpenClaw-444444?style=for-the-badge&logoColor=white" alt="OpenClaw"/>
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/orchestrator-dark.svg"/>
+    <img src="assets/cards/orchestrator-light.svg" width="400" alt="MultiModal AI Orchestrator (private repo): routes each prompt to a text, image, audio or video workflow, with RAG as memory. LangGraph, MCP, n8n, Next.js."/>
+  </picture>
+  <a href="https://github.com/krishna-1230/email_ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/email-dark.svg"/>
+      <img src="assets/cards/email-light.svg" width="400" alt="Contextual Email Assistant: reads the whole Gmail thread, then drafts in your voice from replies you really sent. Gemini, LangChain, Streamlit."/>
+    </picture>
+  </a>
+  <a href="https://github.com/krishna-1230/ai_personal_tutor">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/tutor-dark.svg"/>
+      <img src="assets/cards/tutor-light.svg" width="400" alt="Multi-Modal Personal Tutor: type, speak or photograph a maths or physics problem and hear the working read back. Gemini, Whisper, TTS, Streamlit."/>
+    </picture>
+  </a>
+  <a href="https://github.com/krishna-1230/fake_review_ecomm">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/reviews-dark.svg"/>
+      <img src="assets/cards/reviews-light.svg" width="400" alt="Fake Review Detector: weighs wording against behaviour, finds review rings, and gives a reason per flag. scikit-learn, NetworkX, Dash."/>
+    </picture>
+  </a>
+  <a href="https://github.com/krishna-1230/fraud_detection_sys">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/fraud-dark.svg"/>
+      <img src="assets/cards/fraud-light.svg" width="400" alt="Fraud Insight Dashboard: rules plus boosted trees over synthetic card data, with exact Shapley values. scikit-learn, pandas, Plotly Dash."/>
+    </picture>
+  </a>
+  <a href="https://github.com/krishna-1230/e-comm-shopping">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/store-dark.svg"/>
+      <img src="assets/cards/store-light.svg" width="400" alt="StyleSpace E-Commerce: full storefront with search, cart, wishlist, orders and JWT auth over a Go REST API. Next.js, Redux Toolkit, Go Fiber."/>
+    </picture>
+  </a>
 </p>
 
+<details>
+<summary><b>The numbers, and what they don't prove</b></summary>
 <br/>
 
-## `$ cat /etc/certs`
+| Project | Result | Read it with this in mind |
+|:--|:--|:--|
+| [Fake Review Detector](https://github.com/krishna-1230/fake_review_ecomm) | Text model: 0.966 average precision on 8,080 held-out reviews | Those fakes were machine-written. On fakes written by people it does no better than chance |
+| [Fraud Insight Dashboard](https://github.com/krishna-1230/fraud_detection_sys) | Boosted trees: 0.876 average precision on the latest 20% of transactions | All transactions are synthetic, so real data would score lower |
+| [AI Chatbot](https://github.com/krishna-1230/ai_chatbot) | 1,248 intents, and it says so when it doesn't understand | It picks a written reply; it doesn't generate text |
 
-```text
- ┌──────────────────────────────────────────────────────────────────┐
- │  [x]  AI-900  ·  Microsoft Azure AI Fundamentals                 │
- │  [x]  OCI 2025 Certified AI Foundations Associate                │
- │  [x]  OCI 2025 Certified Generative AI Professional              │
- └──────────────────────────────────────────────────────────────────┘
-```
+</details>
 
-<br/>
+**More in the drawer**
 
-## `$ watch -n 1 git activity`
+<table>
+  <tr><td><a href="https://github.com/krishna-1230/llama_tune">llama_tune</a></td><td>TinyLlama fine-tuned with QLoRA to ask a clarifying question instead of guessing</td></tr>
+  <tr><td><a href="https://github.com/krishna-1230/causal_impact">causal_impact</a></td><td>Did the campaign actually work? Bayesian time-series analysis of sales</td></tr>
+  <tr><td><a href="https://github.com/Escanor244/hr-analytics-engine-mvp">hr-analytics-engine</a></td><td>Attrition and burnout risk, with the factors behind each prediction</td></tr>
+  <tr><td><a href="https://github.com/krishna-1230/fam-tree">fam-tree</a></td><td>Family tree explorer with 2D and 3D force graphs: Next.js, three.js, Go, MongoDB</td></tr>
+  <tr><td><a href="https://github.com/krishna-1230/ai_chatbot">ai_chatbot</a></td><td>Flask chatbot on a small Keras intent model</td></tr>
+  <tr><td><a href="https://github.com/krishna-1230/resume_parser">resume_parser</a></td><td>Ranks a stack of PDF résumés against the skills a role needs</td></tr>
+</table>
+
+## `$ pip list`
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=krishna-1230&theme=tokyonight&hide_border=true&background=0D1117&ring=24C6DC&fire=24C6DC&currStreakLabel=24C6DC" alt="GitHub streak"/>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-narrow.svg"/>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/stack-light-narrow.svg"/>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"/>
+    <img src="assets/stack-light.svg" width="100%" alt="Agents: LangGraph, LangChain, MCP, n8n, Ollama, Claude Code, OpenClaw. Models and RAG: Gemini, Hugging Face, Whisper, PageIndex, ComfyUI. ML and data: PyTorch, TensorFlow, scikit-learn, XGBoost, pandas, NetworkX. Languages: Python, TypeScript, JavaScript, Go, SQL. Web: React, Next.js, Node.js, Flask, Streamlit, Plotly. Stores: PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Pinecone. Shipping: AWS, Docker, Linux, Git, pytest, Postman."/>
+  </picture>
 </p>
 
-<br/>
+## `$ git activity --since="1 year"`
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/activity-dark-narrow.svg"/>
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/activity-light-narrow.svg"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/activity-dark.svg"/>
+    <img src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/activity-light.svg" width="100%" alt="Contributions over the last year, per week, and public code by language. Redrawn twice a day."/>
+  </picture>
+</p>
 
 ## `$ ./arcade --insert-coin`
 
-```text
-  ┌─────────────────────────────────────────────────────────────┐
-  │  > INSERT COIN ......................... [ 1UP ]            │
-  │  > every green square is a real contribution,               │
-  │  > and every game below eats them.                          │
-  └─────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <b>Two real games where the level is my contribution graph.</b><br/>
+  Mouse, keyboard or touch. Then load <b>your own</b> username and play your year.
+</p>
 
 <p align="center">
-  <a href="https://krishna-1230.github.io/krishna-1230/"><img src="https://img.shields.io/badge/%E2%96%B6%20PLAY%20NOW-Contribution%20Breakout-39d353?style=for-the-badge&labelColor=0d1117" alt="Play Contribution Breakout"/></a>
-</p>
-<p align="center">
-  <sub>🧱 <b>Actually playable.</b> A real Breakout where the bricks are my contribution graph: mouse, keyboard or touch.<br/>
-  Plow through empty days, smash every green one, then try it with <b>your own</b> GitHub username.</sub>
+  <a href="https://krishna-1230.github.io/krishna-1230/"><img src="https://img.shields.io/badge/%E2%96%B6%20PLAY-Breakout-39d353?style=for-the-badge&labelColor=0d1117" alt="Play Contribution Breakout"/></a>
+  <a href="https://krishna-1230.github.io/krishna-1230/snake.html"><img src="https://img.shields.io/badge/%E2%96%B6%20PLAY-Snake-24c6dc?style=for-the-badge&labelColor=0d1117" alt="Play Contribution Snake"/></a>
 </p>
 
 <p align="center">
   <a href="https://krishna-1230.github.io/krishna-1230/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/breakout-contribution-graph-dark.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/breakout-contribution-graph.svg"/>
-    <img alt="breakout on the contribution graph" src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/breakout-contribution-graph-dark.svg"/>
+    <img src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/breakout-contribution-graph.svg" width="100%" alt="Breakout playing itself on my contribution graph"/>
   </picture>
   </a>
 </p>
 
 <details>
-<summary><b>🕹️ Continue? 9... 8... 7... (three more games, these ones just watch)</b></summary>
+<summary><b>Attract mode: three more that play themselves</b></summary>
 <br/>
 
-<p align="center"><b>👾 PAC-MAN</b></p>
+<p align="center"><b>PAC-MAN</b></p>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/pacman-contribution-graph-dark.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/pacman-contribution-graph.svg"/>
-    <img alt="pac-man eating the contribution graph" src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/pacman-contribution-graph-dark.svg"/>
+    <img src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man eating my contribution graph"/>
   </picture>
 </p>
 
-
-<p align="center"><b>🚀 GALAGA</b></p>
+<p align="center"><b>GALAGA</b></p>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/galaga-contribution-graph-dark.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/galaga-contribution-graph.svg"/>
-    <img alt="galaga on the contribution graph" src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/galaga-contribution-graph-dark.svg"/>
+    <img src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/galaga-contribution-graph.svg" width="100%" alt="Galaga shooting my contribution graph"/>
   </picture>
 </p>
 
-<p align="center"><b>🐍 SNAKE</b></p>
+<p align="center"><b>SNAKE</b></p>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/github-snake-dark.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/github-snake.svg"/>
-    <img alt="contribution snake" src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/github-snake-dark.svg"/>
+    <img src="https://raw.githubusercontent.com/krishna-1230/krishna-1230/output/github-snake.svg" width="100%" alt="A snake eating my contribution graph"/>
   </picture>
 </p>
 
 </details>
 
-<br/>
-
 ## `$ ./tictactoe --vs-ai`
 
 <p align="center">
-  <b>Turn-based, played through GitHub issues.</b> Click a square → GitHub opens an issue → hit <b>Create</b> →<br/>
-  a GitHub Action plays your move, my minimax AI answers, and this board updates in about a minute.
+  <b>Play me right here, through GitHub issues.</b><br/>
+  Click a square, press <b>Create</b> on the issue that opens, and a GitHub Action plays your move.<br/>
+  The minimax AI answers and this board updates in about a minute. It slips up now and then, so you can win.
 </p>
 
 <!-- TTT:START -->
-<p align="center"><b>Game #1</b> · you are ❌, my AI is ⭕ · click any 🟦 to make a move</p>
-<table align="center">
-  <tr><td align="center"><a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C1&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><h1>🟦</h1></a></td><td align="center"><a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C2&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><h1>🟦</h1></a></td><td align="center"><h1>⭕</h1></td></tr>
-  <tr><td align="center"><a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C4&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><h1>🟦</h1></a></td><td align="center"><h1>❌</h1></td><td align="center"><a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C6&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><h1>🟦</h1></a></td></tr>
-  <tr><td align="center"><a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C7&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><h1>🟦</h1></a></td><td align="center"><a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C8&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><h1>🟦</h1></a></td><td align="center"><a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C9&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><h1>🟦</h1></a></td></tr>
-</table>
+<p align="center"><b>Game 1</b> · you are X, my AI is O · click a numbered square</p>
+<p align="center">
+  <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C1&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><img src="assets/ttt/1.svg" width="88" alt="Play square 1"/></a>
+  <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C2&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><img src="assets/ttt/2.svg" width="88" alt="Play square 2"/></a>
+  <img src="assets/ttt/o.svg" width="88" alt="O on square 3"/>
+  <br/>
+  <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C4&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><img src="assets/ttt/4.svg" width="88" alt="Play square 4"/></a>
+  <img src="assets/ttt/x.svg" width="88" alt="X on square 5"/>
+  <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C6&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><img src="assets/ttt/6.svg" width="88" alt="Play square 6"/></a>
+  <br/>
+  <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C7&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><img src="assets/ttt/7.svg" width="88" alt="Play square 7"/></a>
+  <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C8&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><img src="assets/ttt/8.svg" width="88" alt="Play square 8"/></a>
+  <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cmove%7C9&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute."><img src="assets/ttt/9.svg" width="88" alt="Play square 9"/></a>
+</p>
 
 <p align="center">Humans <b>0</b> · AI <b>0</b> · Draws <b>0</b> · <a href="https://github.com/krishna-1230/krishna-1230/issues/new?title=ttt%7Cnew&body=Just%20press%20%2A%2ACreate%2A%2A%20%E2%80%94%20no%20need%20to%20change%20anything.%20The%20bot%20plays%20your%20move%20and%20answers%20in%20about%20a%20minute.">reset board</a></p>
 
@@ -317,26 +238,16 @@ Custom dataset + **fine-tuned Llama** that acts as a first-line Linux tech-suppo
 </details>
 <!-- TTT:END -->
 
-<br/>
-
 ## `$ ping krishna`
 
-<p align="center">
-  <a href="mailto:krishspyk1230@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-  <a href="https://www.linkedin.com/in/krishna-gopal-v-s-/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NSAyMC40NWgtMy41NnYtNS41N2MwLTEuMzMtLjAyLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjEzIDEuNDUtMi4xMyAyLjk0djUuNjdIOS4zNVY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnY2LjI4ek01LjM0IDcuNDNhMi4wNiAyLjA2IDAgMSAxIDAtNC4xMiAyLjA2IDIuMDYgMCAwIDEgMCA0LjEyek03LjEyIDIwLjQ1SDMuNTZWOWgzLjU2djExLjQ1ek0yMi4yMiAwSDEuNzdDLjc5IDAgMCAuNzcgMCAxLjcydjIwLjU2QzAgMjMuMjMuNzkgMjQgMS43NyAyNGgyMC40NWMuOTggMCAxLjc4LS43NyAxLjc4LTEuNzJWMS43MkMyNCAuNzcgMjMuMiAwIDIyLjIyIDB6Ii8+PC9zdmc+" alt="LinkedIn"/></a>
-  <a href="https://krishspyk123.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0f0c29?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
-  <a href="https://github.com/krishna-1230"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-</p>
+Got an agent that misbehaves, a pipeline that needs routing, or a score to beat? [Email me](mailto:krishspyk1230@gmail.com) or [say hi on LinkedIn](https://www.linkedin.com/in/krishna-gopal-v-s-/).
 
 ```text
-   ┌──────────────────────────────────────────────────────────────┐
-   │  > now      : building agentic AI, one graph at a time       │
-   │  > ask me   : LangGraph, RAG pipelines, MCP, local LLMs      │
-   │  > fuel     : chai, coffee, and a well-placed print()        │
-   │  > motto    : "First, solve the problem. Then, write code."  │
-   └──────────────────────────────────────────────────────────────┘
+    .--.
+   |o_o |    First, solve the problem.
+   |:_/ |    Then, write the code.
+  //   \ \
+ (|     | )  krishna@coimbatore:~$ exit
+/'\_   _/`\
+\___)=(___/
 ```
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:24c6dc,50:302b63,100:0f0c29&height=120&section=footer" width="100%"/>
-</p>

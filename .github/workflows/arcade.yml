@@ -2,37 +2,73 @@ name: arcade
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    # off the hour: scheduled runs at :00 are the ones GitHub delays or drops
+    - cron: "23 */12 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/arcade.yml"]
+    paths:
+      - ".github/workflows/arcade.yml"
+      - "scripts/stats.py"
+      - "scripts/svgkit.py"
 
 permissions:
   contents: write
 
-# snake + pacman/breakout/galaga must deploy together: each deploy replaces the whole output branch
+concurrency:
+  group: arcade
+
+# Every deploy replaces the whole output branch, so start from what is already there:
+# if one generator has a bad day, its last good pictures stay up and the rest still refresh.
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      # pacman first: snk runs in docker as root and would leave dist/ unwritable
-      - uses: abozanona/pacman-contribution-graph@main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Start from the last published files
+        run: |
+          mkdir -p dist
+          if git fetch --depth=1 origin output; then
+            git archive FETCH_HEAD | tar -x -C dist
+          fi
+
+      - name: Activity panel
+        id: stats
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/stats.py dist
+
+      - name: Pac-Man, Breakout, Galaga
+        id: games
+        continue-on-error: true
+        uses: abozanona/pacman-contribution-graph@70945878b1118303b37b88060fc7145e1a57d7b1 # main, 2026-11-11
         with:
           github_user_name: ${{ github.repository_owner }}
           games: "pacman,breakout,galaga"
 
-      - uses: Platane/snk@v3
+      # svg-only runs on plain node; the docker version failed whenever Docker Hub rate-limited the runner
+      - name: Snake
+        id: snake
+        continue-on-error: true
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#24c6dc&color_dots=#161b22,#0e4d5c,#127c8f,#1aa3b8,#24c6dc
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#24c6dc&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
-      - uses: crazy-max/ghaction-github-pages@v4
+      - uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4
         with:
           target_branch: output
           build_dir: dist
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Report generators that failed
+        if: steps.stats.outcome == 'failure' || steps.games.outcome == 'failure' || steps.snake.outcome == 'failure'
+        run: |
+          echo "::error::stats: ${{ steps.stats.outcome }}, games: ${{ steps.games.outcome }}, snake: ${{ steps.snake.outcome }}"
+          exit 1

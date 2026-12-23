@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contribution Snake</title>
+<meta name="description" content="Snake where the food is a real GitHub contribution graph. Play with Krishna's graph or your own.">
+<meta property="og:title" content="Contribution Snake">
+<meta property="og:description" content="Eat a real GitHub contribution graph. Bring your own username.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krishna-1230.github.io/krishna-1230/snake.html">
+<meta property="og:image" content="https://krishna-1230.github.io/krishna-1230/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='1' width='6' height='6' rx='1' fill='%2339d353'/><rect x='9' y='1' width='6' height='6' rx='1' fill='%23006d32'/><rect x='1' y='9' width='6' height='6' rx='1' fill='%2326a641'/><circle cx='12' cy='12' r='3' fill='%2324c6dc'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Games">
+    <a href="./">Breakout</a>
+    <a href="snake.html" aria-current="page">Snake</a>
+    <a href="https://github.com/krishna-1230">← profile</a>
+  </nav>
+  <h1>CONTRIBUTION SNAKE</h1>
+  <p class="sub" id="sub">loading contribution graph…</p>
+
+  <div class="frame">
+    <canvas id="game" width="960" height="470" tabindex="0" role="img" aria-label="Snake game played on a GitHub contribution graph"></canvas>
+  </div>
+
+  <div class="pad" aria-label="Direction pad">
+    <button type="button" data-dir="up" aria-label="up">▲</button>
+    <button type="button" data-dir="left" aria-label="left">◀</button>
+    <button type="button" data-dir="down" aria-label="down">▼</button>
+    <button type="button" data-dir="right" aria-label="right">▶</button>
+  </div>
+
+  <p class="hint">📱 tip: rotate your phone for a bigger board</p>
+
+  <div class="row">
+    <span>steer <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> <kbd>WASD</kbd> <kbd>swipe</kbd></span>
+    <span>start <kbd>click</kbd> <kbd>space</kbd></span>
+    <span>pause <kbd>P</kbd></span>
+    <span>sound <kbd>M</kbd></span>
+  </div>
+
+  <form id="userForm" autocomplete="off">
+    <input id="userInput" name="user" placeholder="your-github-username" aria-label="GitHub username" maxlength="39" spellcheck="false">
+    <button type="submit">▶ play MY graph</button>
+    <button type="button" id="share" hidden>copy my score</button>
+  </form>
+
+  <footer>
+    darker days are worth more · eat quickly to build a combo · the edges wrap around · from level 2, <b style="color:#ff7b72">bugs</b> bite<br>
+    built by <a href="https://github.com/krishna-1230">@krishna-1230</a> · contribution data via <a href="https://github.com/grubersjoe/github-contributions-api">github-contributions-api</a>
+  </footer>
+</main>
+
+<script src="arcade.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const { USER, DEFAULT_USER, store, sound, calm } = Arcade;
+  const { beep, jingle } = sound;
+
+  const W = 960, H = 470, HUD = 58, ROWS = 21, TOP = 7;  // the graph sits on rows 7-13 of an open field
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const GREENS = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'];
+  const CYAN = '#24c6dc', RED = '#ff7b72', TEXT = '#e6edf3', MUTED = '#8b949e';
+  const PIXEL = '"Press Start 2P", monospace';
+  const MONO = '"JetBrains Mono", ui-monospace, monospace';
+  const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  const KEYS = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
+  const COMBO_TIME = 2.5;
+
+  const G = {
+    state: 'loading',  // loading | title | play | paused | clear | over
+    days: [], total: 0, live: true,
+    cols: 53, cell: 17, ox: 0, oy: 0,
+    level: 1, score: 0, best: +store.get('cs-best') || 0, record: false,
+    food: new Map(), bugs: new Set(), left: 0,
+    snake: [], dir: 'right', turns: [], grow: 0,
+    combo: 0, comboLeft: 0, wait: 0, step: 0,
+    texts: [], msg: 0, t: 0,
+  };
+  const key = (x, y) => y * 1000 + x;
+
+  // ─── board ────────────────────────────────────────────────────────────
+  function buildLevel() {
+    const offset = new Date(G.days[0].date + 'T00:00:00').getDay();
+    G.cols = Math.ceil((G.days.length + offset) / 7);
+    G.cell = Math.floor((W - 40) / G.cols);
+    G.ox = Math.round((W - G.cols * G.cell) / 2);
+    G.oy = HUD + Math.round((H - HUD - ROWS * G.cell) / 2);
+
+    G.food = new Map();
+    G.days.forEach((d, i) => {
+      if (d.level > 0) G.food.set(key(Math.floor((i + offset) / 7), TOP + (i + offset) % 7), d.level);
+    });
+    while (G.food.size < 20) {  // a nearly empty graph is no fun
+      G.food.set(key(rand(G.cols), TOP + rand(7)), 1 + rand(2));
+    }
+
+    // the snake starts on the row above the graph, so keep bugs off that row
+    G.snake = [4, 3, 2, 1].map(x => [x, 3]);
+    G.dir = 'right';
+    G.turns = [];
+    G.grow = 0;
+    G.combo = 0;
+    G.bugs = new Set();
+    const want = Math.min((G.level - 1) * 6, 40);
+    while (G.bugs.size < want) {
+      const x = rand(G.cols), y = rand(ROWS);
+      if (y !== 3 && !G.food.has(key(x, y))) G.bugs.add(key(x, y));
+    }
+    G.left = G.food.size;
+    G.step = Math.max(0.055, 0.105 - (G.level - 1) * 0.01);
+    G.wait = G.step * 4;
+  }
+  const rand = n => Math.floor(Math.random() * n);
+
+  // ─── flow ─────────────────────────────────────────────────────────────
+  function start() {
+    G.level = 1;
+    G.score = 0;
+    G.record = false;
+    showShare(false);
+    buildLevel();
+    G.state = 'play';
+    jingle([523, 659, 784, 1047], 0.07);
+  }
+
+  function saveBest() {
+    if (G.score <= G.best) return;
+    G.best = G.score;
+    G.record = true;
+    store.set('cs-best', String(G.best));
+  }
+
+  function die() {
+    G.state = 'over';
+    saveBest();
+    showShare(true);
+    jingle([392, 330, 262], 0.1);
+  }
+
+  function action() {
+    if (G.state === 'title' || G.state === 'over') start();
+    else if (G.state === 'paused') G.state = 'play';
+  }
+
+  function togglePause() {
+    if (G.state === 'play') G.state = 'paused';
+    else if (G.state === 'paused') G.state = 'play';
+  }
+
+  function turn(dir) {
+    if (G.state === 'title') { start(); return; }
+    if (G.state !== 'play') return;
+    // queue up to two turns, so a quick U-turn doesn't lose its second half
+    const from = G.turns.length ? G.turns[G.turns.length - 1] : G.dir;
+    const sameAxis = (DIRS[dir][0] === 0) === (DIRS[from][0] === 0);
+    if (G.turns.length < 2 && !sameAxis) G.turns.push(dir);
+  }
+
+  function advance() {
+    if (G.turns.length) G.dir = G.turns.shift();
+    const [dx, dy] = DIRS[G.dir];
+    const x = (G.snake[0][0] + dx + G.cols) % G.cols, y = (G.snake[0][1] + dy + ROWS) % ROWS;
+    const at = key(x, y);
+
+    if (G.grow > 0) G.grow--;
+    else G.snake.pop();  // the tail moves first, so following it closely is safe
+    if (G.bugs.has(at) || G.snake.some(([sx, sy]) => sx === x && sy === y)) {
+      G.snake.unshift([x, y]);
+      die();
+      return;
+    }
+    G.snake.unshift([x, y]);
+
+    const level = G.food.get(at);
+    if (!level) return;
+    G.food.delete(at);
+    G.left--;
+    G.grow++;
+    G.combo = G.comboLeft > 0 ? G.combo + 1 : 1;
+    G.comboLeft = COMBO_TIME;
+    const pts = 10 * level * G.level * Math.min(G.combo, 10);
+    G.score += pts;
+    G.texts.push({ x: G.ox + (x + 0.5) * G.cell, y: G.oy + y * G.cell - 4, text: G.combo > 1 ? `+${pts} x${Math.min(G.combo, 10)}` : `+${pts}`, life: 0.9 });
+    beep(380 + Math.min(G.combo, 12) * 45, 0.07);
+
+    if (G.left === 0) {
+      G.score += 500 * G.level;
+      G.state = 'clear';
+      G.msg = 2.2;
+      saveBest();
+      jingle([523, 659, 784, 1047, 784, 1047], 0.08);
+    }
+  }
+
+  function update(dt) {
+    G.t += dt;
+    if (G.state === 'play') {
+      G.comboLeft = Math.max(0, G.comboLeft - dt);
+      G.wait -= dt;
+      while (G.wait <= 0 && G.state === 'play') {
+        advance();
+        G.wait += G.step;
+      }
+    } else if (G.state === 'clear') {
+      G.msg -= dt;
+      if (G.msg <= 0) {
+        G.level++;
+        buildLevel();
+        G.state = 'play';
+      }
+    }
+    if (G.state !== 'paused') {
+      G.texts.forEach(t => { t.y -= 40 * dt; t.life -= dt; });
+      G.texts = G.texts.filter(t => t.life > 0);
+    }
+  }
+
+  // ─── draw ─────────────────────────────────────────────────────────────
+  function square(x, y, inset, r) {
+    ctx.beginPath();
+    ctx.roundRect(G.ox + x * G.cell + inset, G.oy + y * G.cell + inset, G.cell - inset * 2, G.cell - inset * 2, r);
+  }
+
+  function label(text, x, y, font, color, align = 'left') {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y);
+  }
+
+  function drawBoard() {
+    // the open field is faint, the year itself reads as a contribution graph
+    for (let y = 0; y < ROWS; y++) {
+      const graph = y >= TOP && y < TOP + 7;
+      ctx.fillStyle = graph ? '#1b212b' : '#11161d';
+      for (let x = 0; x < G.cols; x++) { square(x, y, 1.5, 2); ctx.fill(); }
+    }
+    G.food.forEach((level, k) => {
+      ctx.fillStyle = GREENS[level];
+      if (G.left <= 5) { ctx.shadowColor = CYAN; ctx.shadowBlur = calm ? 10 : 8 + Math.sin(G.t * 8) * 6; }
+      square(k % 1000, Math.floor(k / 1000), 1.5, 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+    G.bugs.forEach(k => {
+      const x = k % 1000, y = Math.floor(k / 1000), c = G.cell;
+      ctx.strokeStyle = RED;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(G.ox + (x + .25) * c, G.oy + (y + .25) * c);
+      ctx.lineTo(G.ox + (x + .75) * c, G.oy + (y + .75) * c);
+      ctx.moveTo(G.ox + (x + .75) * c, G.oy + (y + .25) * c);
+      ctx.lineTo(G.ox + (x + .25) * c, G.oy + (y + .75) * c);
+      ctx.stroke();
+    });
+
+    for (let i = G.snake.length - 1; i >= 0; i--) {
+      const [x, y] = G.snake[i];
+      const fade = 1 - 0.6 * (i / Math.max(G.snake.length - 1, 1));
+      ctx.fillStyle = `rgba(36,198,220,${fade})`;
+      if (i === 0) { ctx.fillStyle = G.state === 'over' ? RED : '#9af0fb'; ctx.shadowColor = CYAN; ctx.shadowBlur = 12; }
+      square(x, y, i === 0 ? 0 : 1, 4);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    if (G.snake.length) {
+      const [x, y] = G.snake[0], [dx, dy] = DIRS[G.dir], c = G.cell;
+      ctx.fillStyle = '#0d1117';
+      [-1, 1].forEach(side => {
+        ctx.beginPath();
+        ctx.arc(G.ox + (x + .5 + dx * .18 + dy * side * .22) * c, G.oy + (y + .5 + dy * .18 + dx * side * .22) * c, c * .1, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+    G.texts.forEach(t => {
+      ctx.globalAlpha = Math.max(0, Math.min(1, t.life * 1.5));
+      label(t.text, Math.max(50, Math.min(W - 50, t.x)), t.y, `10px ${PIXEL}`, TEXT, 'center');
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  function drawHud() {
+    ctx.fillStyle = '#161b22';
+    ctx.fillRect(0, 0, W, HUD);
+    ctx.fillStyle = '#30363d';
+    ctx.fillRect(0, HUD - 1, W, 1);
+    label('SCORE', 20, 20, `11px ${PIXEL}`, MUTED);
+    label(String(G.score).padStart(6, '0'), 20, 40, `15px ${PIXEL}`, TEXT);
+    label('BEST', 170, 20, `11px ${PIXEL}`, MUTED);
+    label(String(Math.max(G.best, G.score)).padStart(6, '0'), 170, 40, `15px ${PIXEL}`, MUTED);
+    label(`LEVEL ${G.level}`, W / 2, 20, `11px ${PIXEL}`, CYAN, 'center');
+    label(USER === DEFAULT_USER ? 'MY LAST 12 MONTHS' : `@${USER.toUpperCase()}'S YEAR`, W / 2, 40, `12px ${MONO}`, MUTED, 'center');
+    label(sound.muted ? 'DAYS LEFT  [MUTED]' : 'DAYS LEFT', W - 20, 20, `11px ${PIXEL}`, MUTED, 'right');
+    label(String(G.left), W - 20, 40, `15px ${PIXEL}`, GREENS[4], 'right');
+    if (G.combo > 1 && G.comboLeft > 0) {
+      ctx.fillStyle = CYAN;
+      ctx.fillRect(0, HUD - 3, W * G.comboLeft / COMBO_TIME, 3);
+    }
+  }
+
+  function overlay(lines) {
+    ctx.fillStyle = 'rgba(13,17,23,.72)';
+    ctx.fillRect(0, HUD, W, H - HUD);
+    const boxW = 580, boxH = 56 + lines.length * 34, bx = (W - boxW) / 2, by = HUD + (H - HUD - boxH) / 2;
+    ctx.fillStyle = 'rgba(22,27,34,.96)';
+    ctx.strokeStyle = 'rgba(36,198,220,.5)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, 12);
+    ctx.fill();
+    ctx.stroke();
+    lines.forEach((l, i) => {
+      if (l.blink && !calm && Math.floor(G.t * 2) % 2) return;
+      label(l.text, W / 2, by + 45 + i * 34, l.big ? `20px ${PIXEL}` : l.pixel ? `11px ${PIXEL}` : `14px ${MONO}`, l.color || TEXT, 'center');
+    });
+  }
+
+  function draw() {
+    ctx.fillStyle = '#0d1117';
+    ctx.fillRect(0, 0, W, H);
+    if (G.state !== 'loading') drawBoard();
+    drawHud();
+    if (G.state === 'loading') {
+      overlay([{ text: 'LOADING GRAPH...', pixel: true, color: CYAN }]);
+    } else if (G.state === 'title') {
+      overlay([
+        { text: 'CONTRIBUTION', big: true, color: CYAN },
+        { text: 'SNAKE', big: true, color: GREENS[4] },
+        { text: `eat every green day of ${USER === DEFAULT_USER ? "krishna's" : `@${USER}'s`} GitHub year` },
+        { text: 'the edges wrap around, your own tail does not forgive', color: MUTED },
+        { text: 'CLICK · TAP · SPACE TO START', pixel: true, color: CYAN, blink: true },
+      ]);
+    } else if (G.state === 'paused') {
+      overlay([{ text: 'PAUSED', big: true, color: CYAN }, { text: 'press P or click to resume' }]);
+    } else if (G.state === 'clear') {
+      overlay([
+        { text: 'YEAR CLEARED!', big: true, color: GREENS[4] },
+        { text: `+${500 * G.level} bonus` },
+        { text: `level ${G.level + 1}: faster, with bugs`, pixel: true, color: CYAN },
+      ]);
+    } else if (G.state === 'over') {
+      overlay([
+        { text: 'GAME OVER', big: true, color: RED },
+        { text: `score ${G.score} · level ${G.level} · ${G.left} days left${G.record ? ' · NEW BEST!' : ''}`, color: G.record ? GREENS[4] : TEXT },
+        { text: 'CLICK · TAP · SPACE TO RETRY', pixel: true, color: CYAN, blink: true },
+      ]);
+    }
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    update(Math.min((now - last) / 1000, 0.1));
+    last = now;
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  // ─── input ────────────────────────────────────────────────────────────
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, a')) return;
+    const k = e.key.toLowerCase();
+    if (KEYS[k]) { e.preventDefault(); if (!e.repeat) turn(KEYS[k]); }
+    else if (e.target.closest('button')) return;
+    else if (k === ' ' || k === 'enter') { e.preventDefault(); if (!e.repeat) action(); }
+    else if (k === 'p' || k === 'escape') togglePause();
+    else if (k === 'm') sound.toggle();
+  });
+
+  let touch = null;
+  canvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    touch = [e.clientX, e.clientY];
+    action();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!touch) return;
+    const dx = e.clientX - touch[0], dy = e.clientY - touch[1];
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    touch = [e.clientX, e.clientY];  // keep steering without lifting the finger
+  });
+  ['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, () => { touch = null; }));
+  document.querySelectorAll('.pad button').forEach(b => b.addEventListener('click', () => turn(b.dataset.dir)));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'play') togglePause(); });
+
+  Arcade.userForm();
+  const showShare = Arcade.shareButton(() => `I scored ${G.score} (level ${G.level}) eating @${USER}'s GitHub graph in Contribution Snake`);
+
+  requestAnimationFrame(frame);
+  Promise.all([Arcade.loadGraph(), document.fonts ? document.fonts.ready : null]).then(([graph]) => {
+    Object.assign(G, graph);
+    buildLevel();
+    G.state = 'title';
+    Arcade.describe(graph, 'every green square is food');
+  });
+  if (Arcade.debug) Object.assign(window, { G, turn, advance });
+})();
+</script>
+</body>
+</html>

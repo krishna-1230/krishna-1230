@@ -1,0 +1,122 @@
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --cyan: #24c6dc;
+  --green: #39d353;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 120% 60% at 50% 0%, #1b1f45 0%, var(--bg) 65%) var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+h1 {
+  margin: 4px 0 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(14px, 3.4vw, 26px);
+  letter-spacing: 2px;
+  text-align: center;
+  color: var(--cyan);
+  text-shadow: 0 0 14px rgba(36, 198, 220, .55);
+}
+.sub { margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
+.frame {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px rgba(36, 198, 220, .08), 0 24px 70px rgba(0, 0, 0, .55), 0 0 60px rgba(36, 198, 220, .08);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  background: var(--bg);
+  touch-action: none;
+  cursor: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+input {
+  width: 210px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+input:focus-visible, button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+button, .btn {
+  padding: 9px 14px;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  background: rgba(36, 198, 220, .12);
+  color: var(--cyan);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .btn:hover { background: rgba(36, 198, 220, .22); }
+a { color: var(--cyan); }
+.hint { display: none; margin: 0; color: var(--muted); font-size: 12px; }
+@media (max-width: 640px) and (orientation: portrait) { .hint { display: block; } }
+footer { color: var(--muted); font-size: 11px; text-align: center; line-height: 1.8; }
+
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+nav a {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+nav a:hover { border-color: var(--cyan); color: var(--text); }
+nav a[aria-current] { border-color: var(--cyan); background: rgba(36, 198, 220, .12); color: var(--cyan); }
+[hidden] { display: none !important; }
+
+/* touch controls for snake */
+.pad { display: none; grid-template-columns: repeat(3, 64px); gap: 6px; }
+.pad button { height: 56px; padding: 0; font-size: 20px; touch-action: manipulation; }
+.pad [data-dir=up] { grid-column: 2; }
+.pad [data-dir=left] { grid-column: 1; }
+@media (pointer: coarse) { .pad { display: grid; } }

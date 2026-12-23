@@ -1,0 +1,2 @@
+- `jetbrains-mono-*.woff2`: ASCII subset of [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1.
+- `icons.json`: paths from [Simple Icons](https://simpleicons.org), CC0 1.0. Logos belong to their owners.
