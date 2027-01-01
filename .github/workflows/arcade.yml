@@ -44,7 +44,7 @@ jobs:
       - name: Pac-Man, Breakout, Galaga
         id: games
         continue-on-error: true
-        uses: abozanona/pacman-contribution-graph@70945878b1118303b37b88060fc7145e1a57d7b1 # main, 2026-11-11
+        uses: abozanona/pacman-contribution-graph@bc7765a57df09cd9ad4fafa082319d91fbc6bd68 # main, 2026-11-11
         with:
           github_user_name: ${{ github.repository_owner }}
           games: "pacman,breakout,galaga"
@@ -60,7 +60,7 @@ jobs:
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#24c6dc&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
-      - uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4
+      - uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
